@@ -33,6 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalNextRoundBtn = document.getElementById('modal-next-round-btn');
     const modalResetBtn = document.getElementById('modal-reset-btn');
 
+    // Navigation & Rules Elements
+    const navPlayBtn = document.getElementById('nav-play-btn');
+    const navRulesBtn = document.getElementById('nav-rules-btn');
+    const rulesScreen = document.getElementById('rules-screen');
+
     // --- Game State Variables ---
     let players = {
         X: { name: 'Player 1', score: 0 },
@@ -90,6 +95,11 @@ document.addEventListener('DOMContentLoaded', () => {
         // Deactivate all panels
         registrationScreen.classList.remove('active');
         gameScreen.classList.remove('active');
+        rulesScreen.classList.remove('active');
+        
+        // Sync Nav tabs active state
+        navPlayBtn.classList.add('active');
+        navRulesBtn.classList.remove('active');
         
         // Wait a brief tick for display toggle styles, then activate
         setTimeout(() => {
@@ -375,9 +385,26 @@ document.addEventListener('DOMContentLoaded', () => {
             handleBackToRegister();
         }
     });
+    // Navigation link listeners
+    navPlayBtn.addEventListener('click', () => {
+        const targetScreen = isGameActive ? gameScreen : registrationScreen;
+        showScreen(targetScreen);
+    });
 
-
-
+    navRulesBtn.addEventListener('click', () => {
+        // Deactivate play screens
+        registrationScreen.classList.remove('active');
+        gameScreen.classList.remove('active');
+        
+        // Sync active nav styles
+        navRulesBtn.classList.add('active');
+        navPlayBtn.classList.remove('active');
+        
+        // Wait a brief tick for display toggle styles, then activate rulesScreen
+        setTimeout(() => {
+            rulesScreen.classList.add('active');
+        }, 50);
+    });
     // --- Init ---
     loadSavedGame();
 });

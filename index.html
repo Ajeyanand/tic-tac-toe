@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Grid - Premium Tic Tac Toe</title>
+    <!-- Outfit Font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- 1. REGISTRATION SCREEN -->
+        <section id="registration-screen" class="glass-panel active">
+            <h1 class="game-logo">TIC TAC TOE</h1>
+            <p class="game-subtitle">Enter your names to begin the battle</p>
+            
+            <form id="player-form">
+                <div class="input-group">
+                    <span class="input-icon x-icon"><i class="fa-solid fa-xmark"></i></span>
+                    <input type="text" id="player1-input" required autocomplete="off" placeholder="Player 1 (X)">
+                    <label for="player1-input">Player 1 Name</label>
+                </div>
+                
+                <div class="input-group">
+                    <span class="input-icon o-icon"><i class="fa-regular fa-circle"></i></span>
+                    <input type="text" id="player2-input" required autocomplete="off" placeholder="Player 2 (O)">
+                    <label for="player2-input">Player 2 Name</label>
+                </div>
+                
+                <button type="submit" id="start-btn" class="btn btn-primary">
+                    <span>START BATTLE</span>
+                    <i class="fa-solid fa-gamepad"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- 2. GAME ARENA SCREEN -->
+        <section id="game-screen" class="glass-panel">
+            <div class="arena-header">
+                <button id="back-btn" class="btn-icon" title="Change Players">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="arena-title">THE ARENA</h2>
+                <button id="reset-scores-btn" class="btn-icon" title="Reset Scores">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+
+            <!-- Scoreboard HUD -->
+            <div class="scoreboard">
+                <div class="player-card active" id="p1-card">
+                    <div class="player-avatar p1-avatar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                    <div class="player-info">
+                        <span class="player-name" id="p1-name-display">Player 1</span>
+                        <span class="player-score" id="p1-score">0 Wins</span>
+                    </div>
+                </div>
+
+                <div class="draw-card">
+                    <span class="draw-label">DRAWS</span>
+                    <span class="draw-score" id="draw-score">0</span>
+                </div>
+
+                <div class="player-card" id="p2-card">
+                    <div class="player-info text-right">
+                        <span class="player-name" id="p2-name-display">Player 2</span>
+                        <span class="player-score" id="p2-score">0 Wins</span>
+                    </div>
+                    <div class="player-avatar p2-avatar">
+                        <i class="fa-regular fa-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Turn Announcement -->
+            <div class="turn-indicator">
+                <span id="turn-active-state">It's <span id="current-player-name">Player 1</span>'s Turn</span>
+                <span id="turn-gameover-state" class="hidden"></span>
+            </div>
+
+            <!-- Game Grid -->
+            <div class="board-container">
+                <div class="board" id="board">
+                    <button class="tile" data-index="0" aria-label="Tile 1"></button>
+                    <button class="tile" data-index="1" aria-label="Tile 2"></button>
+                    <button class="tile" data-index="2" aria-label="Tile 3"></button>
+                    <button class="tile" data-index="3" aria-label="Tile 4"></button>
+                    <button class="tile" data-index="4" aria-label="Tile 5"></button>
+                    <button class="tile" data-index="5" aria-label="Tile 6"></button>
+                    <button class="tile" data-index="6" aria-label="Tile 7"></button>
+                    <button class="tile" data-index="7" aria-label="Tile 8"></button>
+                    <button class="tile" data-index="8" aria-label="Tile 9"></button>
+                </div>
+            </div>
+
+            <!-- Quick Controls -->
+            <div class="arena-controls">
+                <button id="restart-board-btn" class="btn btn-secondary">
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                    <span>Restart Round</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. VICTORY / DRAW MODAL -->
+    <div id="result-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <div class="modal-icon-wrapper" id="modal-winner-icon-wrapper">
+                <!-- Icon will be set dynamically via JS -->
+            </div>
+            <h2 id="modal-title">VICTORY!</h2>
+            <p id="modal-message">Player 1 wins the round!</p>
+            <div class="modal-buttons">
+                <button id="modal-next-round-btn" class="btn btn-primary">
+                    <span>PLAY AGAIN</span>
+                    <i class="fa-solid fa-arrow-rotate-right"></i>
+                </button>
+                <button id="modal-reset-btn" class="btn btn-secondary">
+                    <span>CHANGE PLAYERS</span>
+                    <i class="fa-solid fa-users"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Confetti Library via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
